@@ -3,9 +3,13 @@ using TaskManager.Api.Entities;
 
 namespace TaskManager.Api.Data;
 
-public class TaskManagerDbContext(DbContextOptions<TaskManagerDbContext> options) : DbContext(options)
+public class AppDbContext : DbContext
 {
     public DbSet<User> Users => Set<User>();
+
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    {
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

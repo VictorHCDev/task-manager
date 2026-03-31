@@ -10,7 +10,7 @@ namespace TaskManager.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class AuthController(TaskManagerDbContext context, ITokenService tokenService) : ControllerBase
+public class AuthController(AppDbContext context, ITokenService tokenService) : ControllerBase
 {
     private readonly PasswordHasher<User> _passwordHasher = new();
 
