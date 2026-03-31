@@ -1,3 +1,7 @@
-# Task Manager
+# Victor's Task Manager
 
-A simple Task Manager made using .Net version 10 to implement backend.
+A simple Task Manager made using:
+
+- .Net version 10 to implement backend;
+- PostgreSQL for data storage;
+- JWT for Authentication.
