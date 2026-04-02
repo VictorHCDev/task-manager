@@ -32,14 +32,16 @@ namespace TaskManager.Api.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Description")
-                        .HasColumnType("text");
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
 
                     b.Property<bool>("IsCompleted")
                         .HasColumnType("boolean");
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
 
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
@@ -48,7 +50,7 @@ namespace TaskManager.Api.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("TaskItem");
+                    b.ToTable("tasks", (string)null);
                 });
 
             modelBuilder.Entity("TaskManager.Api.Entities.User", b =>
